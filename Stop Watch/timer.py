@@ -76,10 +76,10 @@ class StopWatch(QWidget):
         self.time = QTime(0, 0, 0, 0)
         self.label.setText(self.formatTime(self.time))
     def formatTime(self, time):
-        hours = self.time.hour()
-        minutes = self.time.minute()
-        seconds = self.time.second()
-        milliseconds = self.time.msec()
+        hours = time.hour()
+        minutes = time.minute()
+        seconds = time.second()
+        milliseconds = time.msec() // 10
         return f"{hours:02}:{minutes:02}:{seconds:02}.{milliseconds:02}"
         
 
