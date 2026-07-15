@@ -30,6 +30,8 @@ class StopWatch(QWidget):
         #self.clockLabel.setText("00:00:00")
         self.label.setAlignment(Qt.AlignCenter)
         self.setStyleSheet("""
+                          QWidget{
+                          background-color: #1c1c1c;
                            QLabel, QPushButton{
                            font-family: Times New Roman;
                            color: #781901;
@@ -70,8 +72,9 @@ class StopWatch(QWidget):
         self.timer.stop()
 
     def reset(self):
-        self.timer.setTime(0,0,0,0)
-
+        self.timer.stop()
+        self.time = QTime(0, 0, 0, 0)
+        self.label.setText(self.formatTime(self.time))
     def formatTime(self, time):
         hours = self.time.hour()
         minutes = self.time.minute()
